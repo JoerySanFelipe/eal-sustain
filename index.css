@@ -1,0 +1,673 @@
+/* ========================================
+   ROOT / GLOBAL
+======================================== */
+:root {
+  --ucu-white: #f3fbfb;
+  --ucu-blue: #234287;
+  --ucu-red: #c42434;
+  --ucu-yellow: #fbdd22;
+  --ucu-gray-light: #f8f9fa;
+  --transition: 0.3s ease;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+.ucu-sdg {
+  font-family: "Poppins", sans-serif;
+}
+
+.navbar-ucu {
+  background: var(--ucu-red);
+}
+
+/* ========================================
+   HERO - Award Winning Static Version
+======================================== */
+.hero {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+
+  height: 100vh;
+  padding: 80px;
+  
+  /* The Background Image */
+  background-image: url('Rankings.jpg'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  /* The "Award Winning" Blue Overlay */
+  /* Using multiply blend mode makes the darks deeper and the blues richer */
+  background-color: #0a1d42; 
+  background-blend-mode: soft-light;
+
+  overflow: hidden;
+}
+
+/* =========================
+   VIGNETTE DEPTH
+========================= */
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  /* Adds a subtle radial shadow to draw eyes to the center content */
+  background: radial-gradient(
+    circle at center, 
+    transparent 20%, 
+    rgba(5, 10, 25, 0.8) 100%
+  );
+  pointer-events: none;
+}
+
+/* Ensure your text/content sits above the dark overlays */
+.hero > * {
+  position: relative;
+  z-index: 10;
+}
+
+/* ============================================================
+   HERO CONTENT - ULTRA-SLOW DRIFT ENTRANCE
+   ============================================================ */
+.hero-content {
+  position: relative;
+  z-index: 10;
+  max-width: 900px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Change this block */
+.hero-content h1,
+.hero-content p,
+.hero-content .d-flex,
+.sdg-line {
+  opacity: 1; /* Changed from 0 to 1 */
+  will-change: transform, opacity; /* Removed filter to save GPU */
+  animation: heroEntrance 1.5s cubic-bezier(0.19, 1, 0.22, 1) both; /* Shortened from 3.5s */
+}
+
+/* Reduce these delays significantly */
+.hero-content h1 { animation-delay: 0.1s; }
+.sdg-line { animation-delay: 0.3s; }
+.hero-content p { animation-delay: 0.5s; }
+.hero-content .d-flex { animation-delay: 0.8s; }
+
+/* Optimize the Keyframes */
+@keyframes heroEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(30px); /* Reduced from 100px for less "travel" time */
+    filter: blur(5px); /* Reduced from 25px - blur is very expensive to render */
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* ============================================================
+   SDG LINE - MATCHES PARAGRAPH WIDTH
+   ============================================================ */
+.sdg-line {
+  height: 10px;
+  max-width: 720px;
+  width: 100%;
+  margin: 25px 0;
+  border-radius: 5px;
+  background: linear-gradient(
+    90deg,
+    #e5243b,
+    #dda63a,
+    #4c9f38,
+    #c5192d,
+    #ff3a21,
+    #26bde2,
+    #fcc30b,
+    #a21942,
+    #fd6925,
+    #dd1367,
+    #fd9d24,
+    #bf8b2e,
+    #3f7e44,
+    #0a97d9,
+    #56c02b,
+    #00689d,
+    #19486a,
+    #e5243b
+  );
+  background-size: 400% 100%;
+  animation:
+    heroEntrance 3.5s cubic-bezier(0.19, 1, 0.22, 1) both,
+    sdg-flow 12s linear infinite;
+  animation-delay: 1.4s, 1.4s;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes sdg-flow {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 100% 0%;
+  }
+}
+
+/* ============================================================
+   TYPOGRAPHY
+   ============================================================ */
+.hero-content h1 {
+  font-size: clamp(3.5rem, 7vw, 6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  margin-bottom: 30px;
+  color: #fff;
+  text-shadow: 0 15px 45px rgba(0, 0, 0, 0.2);
+}
+
+.hero-content p {
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  line-height: 1.8;
+  margin-bottom: 40px;
+  max-width: 720px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* ============================================================
+   BUTTON CONTAINER - FORCED ALIGNMENT (720px)
+   ============================================================ */
+.hero-content .d-flex {
+  display: flex;
+  gap: 20px;
+  max-width: 720px; /* EXACT match to .sdg-line and <p> */
+  width: 100%;
+  margin-top: 20px;
+}
+
+/* ============================================================
+   BUTTONS - REFINED SDG BORDER & PERFECT SHIMMER
+   ============================================================ */
+.hero .btn.btn-custom {
+  flex: 1;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 70px; /* Fixed height ensures shimmer and alignment are stable */
+  padding: 0; /* Padding removed; centering handled by the span */
+  font-size: 1rem;
+  font-weight: 600;
+  border-radius: 16px;
+  color: #fff;
+  text-decoration: none;
+  background: transparent !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+
+  overflow: visible !important; /* Required for SDG border thickness */
+  transition:
+    transform 0.8s cubic-bezier(0.2, 1, 0.3, 1),
+    box-shadow 0.8s cubic-bezier(0.2, 1, 0.3, 1),
+    border-color 0.3s ease;
+}
+
+/* THE SDG BORDER */
+.hero .btn.btn-custom::before {
+  content: "";
+  position: absolute;
+  top: -3.5px;
+  left: -3.5px;
+  right: -3.5px;
+  bottom: -3.5px;
+  border-radius: 19px;
+  padding: 3.5px;
+  background: linear-gradient(
+    90deg,
+    #e5243b,
+    #dda63a,
+    #4c9f38,
+    #c5192d,
+    #ff3a21,
+    #26bde2,
+    #fcc30b,
+    #a21942,
+    #fd6925,
+    #dd1367,
+    #fd9d24,
+    #bf8b2e,
+    #3f7e44,
+    #0a97d9,
+    #56c02b,
+    #00689d,
+    #19486a,
+    #e5243b
+  );
+  background-size: 400% 100%;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* THE SPAN - FILLS 100% OF BUTTON BODY */
+.hero .btn.btn-custom span {
+  position: absolute; /* Occupies exactly the button's internal space */
+  inset: 0; /* Top, Left, Right, Bottom = 0 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden; /* Clips the shimmer perfectly */
+  border-radius: 15px; /* Slightly less than 16 to stay inside border */
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* THE PERFECT SHIMMER */
+.hero .btn.btn-custom span::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 100%;
+  height: 100%; /* Now perfectly fits the button height */
+  background: linear-gradient(
+    120deg,
+    transparent,
+    rgba(255, 255, 255, 0.3),
+    transparent
+  );
+  transition: 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* HOVER ACTIONS */
+.hero .btn.btn-custom:hover {
+  transform: translateY(-10px) scale(1.05);
+  border-color: transparent;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+}
+
+.hero .btn.btn-custom:hover::before {
+  opacity: 1;
+  animation: sdg-flow 6s linear infinite;
+}
+
+.hero .btn.btn-custom:hover span::after {
+  left: 150%;
+}
+
+/* ============================================================
+   FLOATING LOGO - DELAYED UNTIL TEXT IS SETTLED
+   ============================================================ */
+.hero-logo {
+  position: absolute;
+  right: 80px;
+  top: 0;
+  height: 100%;
+  width: clamp(220px, 25vw, 420px);
+  z-index: 5;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent,
+    black 15%,
+    black 85%,
+    transparent
+  );
+}
+
+.logo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, 150%);
+  width: 100%;
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: logoFlow 16s cubic-bezier(0.19, 1, 0.22, 1) infinite;
+}
+
+/* Logo 1 starts only after the buttons have finished drifting in (approx 4.5s) */
+.logo-1 {
+  animation-delay: 3.2s;
+}
+.logo-2 {
+  animation-delay: 11.2s;
+} /* Exactly half of the 16s cycle + the initial delay */
+
+@keyframes logoFlow {
+  0% {
+    transform: translate(-50%, 150%) scale(0.8);
+    opacity: 0;
+  }
+  12% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  45% {
+    transform: translate(-50%, -55%) scale(1.05);
+    opacity: 1;
+  }
+  55% {
+    transform: translate(-50%, -70%) scale(1.1);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -300%);
+    opacity: 0;
+  }
+}
+
+.logo img {
+  width: 100%;
+  filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.5));
+}
+
+/* ============================================================
+   SCROLL INDICATOR
+   ============================================================ */
+.scroll-down {
+  position: absolute;
+  bottom: 45px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 2.2rem;
+  color: rgba(255, 255, 255, 0.3);
+  z-index: 10;
+  /* Appears last after the whole scene is built */
+  animation: premiumBounce 3s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  animation-delay: 5.5s;
+  animation-fill-mode: both;
+}
+
+@keyframes premiumBounce {
+  0%,
+  100% {
+    transform: translate(-50%, 0);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translate(-50%, 20px);
+    opacity: 0.7;
+  }
+}
+
+/* ============================================================
+   PREMIUM RANKING SLIDER - CINEMATIC EDITION
+   ============================================================ */
+.ranking-slider {
+  position: relative;
+  max-width: 1296px; /* Reduced from 1296px to fit better on laptops */
+  aspect-ratio: 16 / 9; /* Maintains a cinematic shape without forcing 800px */
+  height: 800px; /* Overrides the fixed 800px */
+  max-height: 70vh; /* Ensures it never takes up more than 70% of the screen height */
+
+  margin: 40px auto;
+  overflow: hidden;
+  border-radius: 20px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(35, 66, 135, 0.15),
+    rgba(0, 0, 0, 0.4)
+  );
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    0 0 40px rgba(170, 212, 255, 0.15);
+
+  backdrop-filter: blur(8px);
+}
+
+/* 2. THE IMAGE FIX */
+/* Make sure the image within the slide behaves and stays fully visible */
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* Changed from 'cover' to 'contain' to ensure NO part of the image is cut off */
+  background: #000; /* Adds a black backdrop if the image ratio doesn't perfectly match the slider */
+}
+
+/* HIGH-END GLASS LIGHT SWEEP */
+.ranking-slider .slide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -150%;
+  width: 80%;
+  height: 100%;
+  background: linear-gradient(
+    110deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.03) 40%,
+    rgba(255, 255, 255, 0.3) 50%,
+    rgba(255, 255, 255, 0.03) 60%,
+    transparent 80%
+  );
+  transform: skewX(-15deg);
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* The sweep triggers with a delay once the slide is active */
+.ranking-slider .slide.active::before {
+  animation: lightSweep 2.2s cubic-bezier(0.19, 1, 0.22, 1) 0.5s both;
+}
+
+@keyframes lightSweep {
+  from {
+    left: -150%;
+  }
+  to {
+    left: 150%;
+  }
+}
+
+/* ============================================================
+   SLIDE TRANSITION (THE "ZOOM-OUT" REVEAL)
+   ============================================================ */
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  /* Start slightly larger for the Ken Burns effect */
+  transform: scale(1.15);
+  transition:
+    opacity 2s cubic-bezier(0.19, 1, 0.22, 1),
+    transform 2.5s cubic-bezier(0.1, 1, 0.1, 1),
+    visibility 2s;
+  will-change: transform, opacity;
+}
+
+.slide.active {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1); /* Smoothly settles to original size */
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Subtle brightness dip to pop UI elements */
+  filter: brightness(0.85) contrast(1.05);
+  transition: transform 10s linear; /* Constant slow drift */
+}
+
+/* Added a subtle constant drift when active */
+.slide.active img {
+  transform: scale(1.08);
+}
+
+/* ============================================================
+   PREMIUM NAVIGATION (FLOATING SENSORY FEEDBACK)
+   ============================================================ */
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+
+  /* Modern Glassmorphism */
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 20;
+
+  opacity: 0;
+  transform: translateY(-50%) scale(0.8);
+  /* Use "Out-Back" easing for a bouncy feel */
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.prev {
+  left: 40px;
+}
+.next {
+  right: 40px;
+}
+
+/* Elegant hover reveal */
+.ranking-slider:hover .nav-btn {
+  opacity: 1;
+  transform: translateY(-50%) scale(1);
+}
+
+.nav-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-50%) scale(1.15);
+  box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+}
+
+.nav-btn:active {
+  transform: translateY(-50%) scale(0.9);
+}
+
+/* Icon refinement */
+.nav-btn i {
+  font-size: 1.5rem;
+  transition: transform 0.3s ease;
+}
+
+.next:hover i {
+  transform: translateX(4px);
+}
+.prev:hover i {
+  transform: translateX(-4px);
+}
+
+/* ========================================
+   SDG GRID
+======================================== */
+.sdg-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+
+.sdg-item {
+  position: relative;
+  padding: 15px;
+  border-radius: 15px;
+  color: #fff;
+  aspect-ratio: 3/4;
+  transition: var(--transition);
+}
+
+.sdg-item:hover {
+  transform: translateY(-6px) scale(1.03);
+}
+
+.sdg-item img {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 45%;
+}
+
+.sdg-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #000, #333);
+}
+
+/* ========================================
+   PARTNERSHIPS
+======================================== */
+#our-partnerships {
+  background: var(--ucu-gray-light);
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+@keyframes heroGradient {
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes bounce {
+  50% {
+    transform: translate(-50%, 10px);
+  }
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+@media (max-width: 992px) {
+  .sdg-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+@media (max-width: 576px) {
+  .sdg-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
