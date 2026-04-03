@@ -2,7 +2,8 @@
 /* ======================================================
     DATA SOURCE
 ====================================================== */
-$heroBackground = "images/backdrop/1.png";
+$heroBackground = "images/backdrop/4.svg";
+$partnershipsBackground = "images/partners/bg1.png"; // <-- ADDED THIS LINE
 
 $heroImages = [
   "images/rankings/1.png",
@@ -44,7 +45,7 @@ $sdgs = [
   <link rel="preload" href="<?= htmlspecialchars($heroBackground) ?>" as="image">
   <link rel="preload" href="images/backdrop/2.png" as="image">
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="index.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 
@@ -64,7 +65,6 @@ $sdgs = [
   <div class="ucu-sdg">
 
     <section class="hero" style="background-image: url('<?= htmlspecialchars($heroBackground) ?>');">
-
       <div class="hero-content">
         <h1>Pioneering Sustainable Future</h1>
         <div class="sdg-line"></div>
@@ -92,7 +92,6 @@ $sdgs = [
           <div class="logo logo-1">
             <img src="images/backdrop/2.png" alt="Logo 1" fetchpriority="high" loading="eager">
           </div>
-
           <div class="logo logo-2">
             <img src="images/backdrop/3.png" alt="Logo 2" loading="lazy">
           </div>
@@ -102,20 +101,42 @@ $sdgs = [
       <a href="#global-rankings" class="scroll-down">
         <i class="bi bi-chevron-double-down"></i>
       </a>
-
     </section>
 
-    <section id="global-rankings" class="py-5 text-center">
-      <div class="container">
-        <h2 class="text-ucu-blue mb-4">Global Rankings</h2>
-        <div class="ranking-slider" id="rankingSlider">
-          <?php foreach ($heroImages as $i => $img): ?>
-            <div class="slide <?= $i === 0 ? 'active' : '' ?>">
-              <img src="<?= htmlspecialchars($img) ?>" alt="Ranking <?= $i + 1 ?>" loading="lazy">
+    <section id="global-rankings" class="rankings-section">
+      <div class="container rankings-container">
+        
+        <div class="rankings-header">
+          <h2>Global Rankings</h2>
+          <p class="rankings-subtitle">
+            Urdaneta City University’s commitment to academic excellence and sustainable development is globally recognized. Our performance across international metrics reflects our dedication to creating a measurable, positive impact on society.
+          </p>
+        </div>
+
+        <div class="ranking-slider-wrapper">
+          <div class="ranking-slider" id="rankingSlider">
+            <?php foreach ($heroImages as $i => $img): ?>
+              <div class="slide <?= $i === 0 ? 'active' : '' ?>">
+                <img src="<?= htmlspecialchars($img) ?>" alt="Ranking <?= $i + 1 ?>" loading="lazy">
+              </div>
+            <?php endforeach; ?>
+            
+            <button class="nav-btn prev" id="slidePrev">❮</button>
+            <button class="nav-btn next" id="slideNext">❯</button>
+          </div>
+
+          <div class="slider-progress-container">
+            <div class="slider-indicators" id="sliderIndicators">
+              <?php foreach ($heroImages as $i => $img): ?>
+                <div class="indicator-track <?= $i === 0 ? 'active' : '' ?>" data-slide="<?= $i ?>">
+                  <div class="indicator-fill"></div>
+                </div>
+              <?php endforeach; ?>
             </div>
-          <?php endforeach; ?>
-          <button class="nav-btn prev" data-dir="-1">❮</button>
-          <button class="nav-btn next" data-dir="1">❯</button>
+          </div>
+                      <a href="#sdg-section" class="scroll-down">
+        <i class="bi bi-chevron-double-down"></i>
+      </a>
         </div>
       </div>
     </section>
@@ -161,54 +182,86 @@ $sdgs = [
       </div>
     </section>
 
-    <section id="our-partnerships" class="text-center py-5">
-      <h3 class="text-ucu-blue">Our Partnerships</h3>
+    <section id="our-partnerships" class="py-5">
+      <div class="container text-center mb-5">
+        <h2 class="cta-title text-ucu-blue">Global & Local Linkages</h2>
+        <div class="cta-line mx-auto"></div>
+        <p class="cta-subtitle text-muted">
+          Forging active memorandums of agreement and strategic partnerships 
+          to bring the Sustainable Development Goals from vision to reality.
+        </p>
+      </div>
+
+      <div class="container">
+        <div class="partnership-image-wrapper">
+          <img src="<?= htmlspecialchars($partnershipsBackground) ?>" alt="UCU Partnerships" class="img-fluid rounded-4 shadow-lg w-100">
+        </div>
+      </div>
     </section>
 
   </div>
 
   <script>
+    // --- PREMIUM GLOBAL RANKINGS SLIDER LOGIC ---
     document.addEventListener("DOMContentLoaded", () => {
-      const slider = document.getElementById("rankingSlider");
-      const slides = slider.querySelectorAll(".slide");
-      const buttons = slider.querySelectorAll(".nav-btn");
-      let index = 0;
-      let sliderInterval; // Declare variable to hold the timer
+      const slides = document.querySelectorAll('#rankingSlider .slide');
+      const indicators = document.querySelectorAll('.indicator-track');
+      const prevBtn = document.getElementById('slidePrev');
+      const nextBtn = document.getElementById('slideNext');
+      
+      if (slides.length === 0) return;
 
-      function updateSlide(step = 1) {
-        slides[index].classList.remove("active");
-        index = (index + step + slides.length) % slides.length;
-        slides[index].classList.add("active");
-      }
+      let currentIndex = 0;
+      const slideDuration = 6000; // 6 seconds to match the CSS fill animation
+      let slideTimer;
 
-      buttons.forEach(btn => {
-        btn.addEventListener("click", () => {
-          updateSlide(parseInt(btn.dataset.dir));
-          // Reset the timer if user clicks manually so it doesn't double-skip
-          resetTimer();
+      function updateSlider(index) {
+        if (index >= slides.length) currentIndex = 0;
+        else if (index < 0) currentIndex = slides.length - 1;
+        else currentIndex = index;
+
+        // Sync Slides
+        slides.forEach((slide, i) => {
+          if (i === currentIndex) slide.classList.add('active');
+          else slide.classList.remove('active');
         });
-      });
 
-      function startTimer() {
-        sliderInterval = setInterval(() => updateSlide(1), 8000);
+        // Sync Story Indicators
+        indicators.forEach((indicator, i) => {
+          indicator.classList.remove('active', 'completed');
+          if (i < currentIndex) {
+            indicator.classList.add('completed');
+          } else if (i === currentIndex) {
+            void indicator.offsetWidth; // Force reflow to restart animation smoothly
+            indicator.classList.add('active');
+          }
+        });
+        resetTimer();
       }
+
+      function nextSlide() { updateSlider(currentIndex + 1); }
+      function prevSlide() { updateSlider(currentIndex - 1); }
 
       function resetTimer() {
-        clearInterval(sliderInterval);
-        startTimer();
+        clearInterval(slideTimer);
+        slideTimer = setInterval(nextSlide, slideDuration);
       }
 
-      // Start the timer initially
-      startTimer();
+      nextBtn.addEventListener('click', nextSlide);
+      prevBtn.addEventListener('click', prevSlide);
 
-      // MODERN HACK: Pause animation when tab is inactive to save battery
-      document.addEventListener("visibilitychange", () => {
-        if (document.hidden) {
-          clearInterval(sliderInterval); // Pause
-        } else {
-          startTimer(); // Resume
-        }
+      // Allow clicking indicators to jump to a specific slide
+      indicators.forEach((indicator, i) => {
+        indicator.addEventListener('click', () => updateSlider(i));
       });
+
+      // Pause animation when tab is inactive
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) clearInterval(slideTimer);
+        else resetTimer();
+      });
+
+      resetTimer();
     });
 
     // Mobile Touch Handling for SDG Grid
@@ -216,14 +269,10 @@ $sdgs = [
 
     sdgItems.forEach(item => {
       item.addEventListener('click', function(e) {
-        // If it doesn't have the active class, add it and prevent the link from firing immediately
         if (!this.classList.contains('touch-active')) {
-          // Remove active class from all other items first (accordion style)
           sdgItems.forEach(el => el.classList.remove('touch-active'));
-
           this.classList.add('touch-active');
 
-          // Prevent the click from navigating if they tapped the main card (not the button)
           if (!e.target.classList.contains('btn')) {
             e.preventDefault();
           }
@@ -231,7 +280,6 @@ $sdgs = [
       });
     });
 
-    // Click outside to close the overlays on mobile
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.sdg-item')) {
         sdgItems.forEach(el => el.classList.remove('touch-active'));
